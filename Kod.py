@@ -1,6 +1,6 @@
-import random
+  import random
 
-def start_game():
+def get_card():
     return random.choice([2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11])
 def convert_ace(hand):
     try:
@@ -26,21 +26,21 @@ def compare_results(player, dealer):
         print("Ничья")
 def play_blackjack():
     print("--- Начало игры ---")
-    player_card = [start_game(), start_game()]
-    dealer_card = [start_game(), start_game()]
+    player_card = [get_card(), get_card()]
+    dealer_card = [get_card(), get_card()]
     scores = calculate_score(player_card, dealer_card)
     print(f"Ваши карты: {player_card}, текущий счет: {scores[0]}")
     print(f"Первая карта дилера: {dealer_card[0]}")
     play = input("Введите 'y', чтобы взять карту, или 'n' чтобы остановиться: ")
     while play == "y":
-        player_card.append(start_game())
+        player_card.append(get_card())
         scores = calculate_score(player_card, dealer_card)
         print(f"Ваши карты : {player_card}, текущий счет: {scores[0]}")
         if scores[0] > 21:
             print("Перебор!")
         play = input("Введите 'y', чтобы взять карту, или 'n' чтобы остановиться: ")
     play == "n"
-    dealer_card.append(start_game())
+    dealer_card.append(get_card())
     scores = calculate_score(player_card, dealer_card)
     print(f"Карты дилера : {dealer_card}, текущий счет: {scores[1]}")
     if scores[1] > 21:
